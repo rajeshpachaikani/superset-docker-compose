@@ -1,0 +1,29 @@
+# .gitignore for Superset project
+
+# Environment variables
+.env
+*.env
+
+# Docker
+docker-compose.override.yaml
+volumes/
+*.log
+tmp/
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+env/
+
+# IDEs
+.vscode/
+
+# Gemini specific
+GEMINI.md
+
+# Superset assets (if user-specific)
+superset-assets/

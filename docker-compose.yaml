@@ -1,0 +1,40 @@
+
+volumes:
+  data: {}
+services:
+  timescale:
+    container_name: timescale
+    image: timescale/timescaledb-ha:pg16
+    ports:
+      - "5432:5432"
+      - "8008:8008"
+      - "8081:8081"
+    volumes:
+      - data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_PASSWORD=<CHANGE_ME>
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=mknow
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    ports:
+      - 8090:80
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=<CHANGE_ME>
+      - PGADMIN_DEFAULT_PASSWORD=<CHANGE_ME>
+    restart: always
+
+  superset:
+      build:
+        context: ./superset
+        dockerfile: dockerfile
+      container_name: superset
+      environment:
+        - ADMIN_USERNAME=unartech_admin
+        - ADMIN_EMAIL=<CHANGE_ME>
+        - ADMIN_PASSWORD=<CHANGE_ME>
+      ports:
+        - '8088:8088'
+      volumes:
+        - ./superset-assets:/app/superset/static/assets  # Replace with your desired volume name
